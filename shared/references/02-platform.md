@@ -46,6 +46,8 @@ The first project used TanStack Start, React 19, Tailwind 4, shadcn/Radix, Supab
 4. Following the setup file, push the same commit to both that branch and `main`, as plain forward pushes. A push right after a merge can fail once; wait a few seconds and retry.
 5. Have the builder re-check, confirm it shows synced, then publish.
 
+The `/ai-studio-websites:fix-diverged` command walks an owner through this.
+
 Once one such branch exists, keep it on the same commit as `main` after every merge, so it doesn't matter which one AI Studio is connected to.
 
 After any merge, don't say it reached AI Studio until the builder confirms it or the preview shows it.

@@ -90,7 +90,7 @@ Decide this per project, and tell the owner plainly.
 
 **Sign-in that seems to do nothing.** It's usually a failed editor check, not bad credentials. Show "Couldn't check editor access", not "not an editor", on technical errors.
 
-**Uploads.** Shrink in the browser (`templates/src/lib/shrink-image.ts`). Never change the file type: PNGs may mean cut-outs, and share previews need a common format. If anything fails, upload the original. The client should never see an upload fail because of optimization. Set a size and type limit on the server as well.
+**Uploads.** Shrink in the browser (`../../shared/templates/src/lib/shrink-image.ts`). Never change the file type: PNGs may mean cut-outs, and share previews need a common format. If anything fails, upload the original. The client should never see an upload fail because of optimization. Set a size and type limit on the server as well.
 
 **Uploaded images on public pages.** They miss the build's image copies. See `05-performance-seo.md`.
 

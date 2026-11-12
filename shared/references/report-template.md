@@ -1,6 +1,6 @@
 # Report template
 
-The owner's report, written after the checks in `audit-checklist.md`. The reader is a business owner, not a developer. Save it where `SKILL.md` says.
+The owner's report, written after the checks in `audit-checklist.md`. The reader is a business owner, not a developer. Save it where `../audit/SKILL.md` says.
 
 ## Contents
 
@@ -122,7 +122,7 @@ Keep it suggested until the owner agrees the order.>
 1. <Area>: <what it fixes, one line>
    `Start a new session and say: "Continue the AI Studio audit: repair phase 1, <area>."`
 <…>
-Last: `Start a new session and say: "Continue the AI Studio audit: re-check."`
+Last: `Start a new session and say: "/ai-studio-websites:recheck"`
 
 ## Footer
 - Report date, and platform facts last checked (October to November 2026). The AI bot list was last checked <date from the tool>.
@@ -147,9 +147,9 @@ Last: `Start a new session and say: "Continue the AI Studio audit: re-check."`
 | Test enquiry arrived with everything | Passed, Failed or Not tested |
 | Open findings: Urgent / Important / Nice to have | 0 / 0 / 0 |
 
-Targets are judgment-call starting points from `../building-ai-studio-websites/references/05-performance-seo.md`.
+Targets are judgment-call starting points from `../../shared/references/05-performance-seo.md`.
 
-**Repair phases** use the default order in `../../shared/sessions.md`: Speed and SEO; Truthful content; Design and usability; Forms and CRM; Selling and legal; Platform and care (Platform health, Admin, Launch and care). Skip a phase with no work.
+**Repair phases** use the default order in `../../shared/sessions.md`: Speed and SEO; Truthful content; Design and usability; Forms and CRM; Selling, plus Legal (run by `/ai-studio-websites:legal`); Platform and care (Platform health, Admin, Launch and care). Skip a phase with no work.
 
 ## Single-area version
 

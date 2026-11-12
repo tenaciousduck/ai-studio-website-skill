@@ -1,6 +1,6 @@
 # The opener
 
-Show this to the owner at the start of every run of either skill, once per session, before any findings, questions or work. Fill in the blanks, keep the wording, and add nothing. The opener must stay under 150 words on screen. The words you add to fill the blanks count.
+Show this to the owner at the start of every run of `/ai-studio-websites:build` or `/ai-studio-websites:audit`, once per session, before any findings, questions or work. Fill in the blanks, keep the wording, and add nothing. The opener must stay under 150 words on screen. The words you add to fill the blanks count.
 
 ## When to use which form
 
@@ -20,13 +20,13 @@ Pick the phase list that fits the session. Mark this session by adding "(this se
 
 > 1. Audit: read-only, ends with a report.
 > 2. Repairs: one session per area.
-> 3. Re-check: the same tests, before and after.
+> 3. Re-check (`/ai-studio-websites:recheck`): the same tests, before and after.
 
 **Phase list, one area only** (the owner named one problem):
 
 > 1. Check that one area: read-only, short report.
 > 2. Fix it, then test it live.
-> 3. Optional: a full audit.
+> 3. Optional: a full audit (`/ai-studio-websites:audit`).
 
 The rest of the audit opener:
 
@@ -63,7 +63,7 @@ The rest of the build opener:
 
 ## Short form (two lines)
 
-Pick the version for the skill, then fill in the phase. If lighter checks are on, the second line reads "Lighter checks are on. Progress is in `docs/STATUS.md`."
+Pick the version for the command, then fill in the phase. If lighter checks are on, the second line reads "Lighter checks are on. Progress is in `docs/STATUS.md`."
 
 Audit:
 

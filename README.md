@@ -1,6 +1,6 @@
 # AI Studio Websites
 
-A Claude Code plugin for building and auditing websites made with HighLevel's AI Studio, for any type of business.
+A Claude Code plugin for building, checking, fixing and handing over websites made with HighLevel's AI Studio, for any type of business.
 
 AI Studio gets a working site up fast, but it has gaps: what the checkout can't do, forms that look fine and quietly fail, generated content that isn't real, and sync problems that can wipe your work. This skill gives Claude what one full production build learned, so you start with those lessons instead of finding them yourself.
 
@@ -8,7 +8,21 @@ You kick the project off in AI Studio, connect it to GitHub, then do the real bu
 
 ## What it does
 
-Two skills share one set of lessons. Claude picks the right one from what you ask.
+Seven commands share one set of lessons. Claude picks the right one from what you ask, or you can run any of them yourself.
+
+### Commands
+
+| Command | What it does |
+|---|---|
+| `/ai-studio-websites:setup` | Saves your preferences once: what needs your approval, how much Claude explains, checking level and design strictness. |
+| `/ai-studio-websites:build` | Plans, builds and launches a new site, or adds a feature (admin editor, checkout, CRM form) to one. |
+| `/ai-studio-websites:audit` | Checks an existing site, the whole thing or one area, then repairs it in steps you approve. |
+| `/ai-studio-websites:recheck` | After the repairs are live, re-runs the audit's tests and fills in the before and after numbers. |
+| `/ai-studio-websites:fix-diverged` | Gets AI Studio and GitHub back in sync when AI Studio says "Diverged", without losing work. |
+| `/ai-studio-websites:legal` | Reviews or writes your terms, privacy page and cookie notice to match what the site really does. |
+| `/ai-studio-websites:handover` | Produces the client handover pack: who owns what, what it costs and how to edit the site. |
+
+Design work has one more choice. Before the first design step in a project, Claude asks once how hard to push against generic "AI-made" looks: light, balanced or strict. Balanced is the usual choice (a judgment call). `setup` can save your usual answer as a default, and the project's answer is recorded in `docs/STATUS.md`.
 
 ### Build a new site
 
@@ -18,7 +32,7 @@ Two skills share one set of lessons. Claude picks the right one from what you as
 - Covers design process, images, self-hosted fonts, JavaScript, SEO and sitemaps.
 - Sets up CRM forms, consent, tags and workflows that hold up.
 - Walks through checkout limits, a test list and going live.
-- Reviews privacy pages, terms and cookies against what the site really does, with notes for Canada and the US.
+- Hands privacy pages, terms and cookies to `/ai-studio-websites:legal`, which matches them to what the site really does, with notes for Canada and the US.
 - Adds checking tools for page layout, SEO, cookies and filler text, plus reusable code.
 
 ### Audit an existing site
@@ -46,31 +60,44 @@ Then install the one required companion, [superpowers](https://github.com/obra/s
 /plugin install superpowers@claude-plugins-official
 ```
 
-### Optional design skills
+### Recommended companions
 
-None is required. Each comes from a different author with its own license, and the client's taste overrides them all.
+The five below are optional. The commands use whichever are installed and say so once if a design one is missing. Each comes from a different author with its own license, and the client's taste overrides them all.
 
-| Skill | Good for | Where to get it |
+| Companion | What it's for | Where to get it |
 |---|---|---|
-| `frontend-design` | General design direction | `/plugin install frontend-design@claude-plugins-official` |
-| `web-design-guidelines` | Interface and accessibility review | Vercel's published agent skills |
-| `avoid-ai-design` | Catching generic AI design defaults | Search for it by name |
-| `design-taste-frontend` | Research and page structure | Search for it by name |
+| `frontend-design` | General design direction. | `/plugin install frontend-design@claude-plugins-official` |
+| `web-design-guidelines` | Interface and accessibility review. Used for the accessibility pass. | Vercel's [agent-skills](https://github.com/vercel-labs/agent-skills): `npx skills add vercel-labs/agent-skills` installs the whole collection, and `web-design-guidelines` is one of the skills in it. |
+| `avoid-ai-design` | Spotting and removing generic AI design defaults. | [github.com/funboy322/avoid-ai-design](https://github.com/funboy322/avoid-ai-design): `npx skills add funboy322/avoid-ai-design` |
+| `design-taste-frontend` | Design research, direction and page structure, with a stricter house style. | [github.com/Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill): `npx skills add https://github.com/Leonxlnx/taste-skill --skill "design-taste-frontend"` |
+| SearchFit SEO | An extra SEO check. Its findings are claims to verify, never verdicts. | [github.com/searchfit/searchfit-seo](https://github.com/searchfit/searchfit-seo): `/plugin marketplace add searchfit/searchfit-seo`, then `/plugin install searchfit-seo`. |
+
+The `npx skills` lines need Node. Check each project's page for its current instructions before installing.
 
 ## Audit an existing site
 
 1. Open the site's repository in Claude Code. If you don't have it on your computer yet, connect the site to GitHub from AI Studio first, then copy it down (called cloning). In GitHub Desktop, choose File, then Clone repository, and pick your site.
-2. Say "audit my AI Studio site" for the whole site, or name one area, such as "my form isn't reaching GHL", "make my site faster" or "AI Studio says Diverged".
+2. Say "audit my AI Studio site" (or run `/ai-studio-websites:audit`) for the whole site, or name one area, such as "my form isn't reaching GHL" or "make my site faster". If AI Studio says "Diverged", run `/ai-studio-websites:fix-diverged` instead.
 3. Claude reads the site and reports what it found. This session is read-only: nothing changes.
 4. You choose which repairs to make. Each one gets its own session, and you publish in AI Studio yourself.
+5. When the repairs are live, run `/ai-studio-websites:recheck` for the same tests with before and after numbers.
 
 If the site's repository is public, Claude saves the report to a `.audit/` folder instead of putting it where anyone who can see your GitHub project could read it. If the site wasn't built the way these checks expect, Claude says which checks may not apply before running them.
 
 ## First use
 
-Open a project made in AI Studio and tell Claude what you're building. The skill starts by itself when it sees an AI Studio project, or you can ask for it by name.
+Open a project made in AI Studio and tell Claude what you're building. Claude picks the right command by itself when it sees an AI Studio project, or you can run `/ai-studio-websites:build` (new site), `/ai-studio-websites:audit` (existing site), `/ai-studio-websites:legal` (terms, privacy and cookies) or `/ai-studio-websites:handover` (client pack).
 
-The first time, Claude offers to save your settings to `~/.claude/ai-studio-setup.md`: your name, what needs your approval, how to describe the platform on public pages, and how much to explain. They live outside the plugin, so updates won't erase them. See [setup-template.md](skills/building-ai-studio-websites/setup-template.md).
+The first time, Claude offers to save your settings (you can also run `/ai-studio-websites:setup` any time) to `~/.claude/ai-studio-setup.md`: your name, what needs your approval, how to describe the platform on public pages, and how much to explain. They live outside the plugin, so updates won't erase them. See [setup-template.md](shared/setup-template.md).
+
+## Upgrading from 0.2
+
+The old long command names are gone. Use the new short ones: `/ai-studio-websites:build` and `/ai-studio-websites:audit`, plus the five new ones above. Your settings file and your projects are untouched, and the next-session lines saved in your `docs/STATUS.md` still work. Update, then restart Claude:
+
+```bash
+claude plugin marketplace update ai-studio-websites
+claude plugin update ai-studio-websites@ai-studio-websites
+```
 
 ## How a session runs
 

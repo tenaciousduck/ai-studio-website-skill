@@ -13,7 +13,7 @@ Not legal advice. Canada's anti-spam law, CASL, was the first site's basis, and 
 
 ## Sending forms
 
-**Send every form from the server,** using `templates/src/lib/ghl-submit.ts` and `ghl.functions.ts`:
+**Send every form from the server,** using `../../shared/templates/src/lib/ghl-submit.ts` and `ghl.functions.ts`:
 
 - The event type must be `external_form_submission`, with an underscore. AI Studio's `tracking.ts` uses a space; GHL answers "ok" and never creates a contact. All sign-ups were silently lost until a live check found this.
 - Show success only after the server confirms. Fire-and-forget forms said "You're on the list" whatever happened.
@@ -92,7 +92,7 @@ Contacts that existed before the standard carry no consent. Don't add `consent:n
 **On the page:**
 
 - Boxes start unticked. Keep exact wording in one constant and send that wording with the form.
-- Show the sender line under every sign-up: name, business name, mailing address, contact email, unsubscribe. Fix this in code (`templates/src/lib/sender.ts`). If buyers may get news, say so beside the checkout too, because that page has no sign-up form.
+- Show the sender line under every sign-up: name, business name, mailing address, contact email, unsubscribe. Fix this in code (`../../shared/templates/src/lib/sender.ts`). If buyers may get news, say so beside the checkout too, because that page has no sign-up form.
 - Age: ask each client. Use an 18+ line on anything sold, and an age check on sign-ups only where minors are likely. US rules treat a simple tick box differently: see `legal-us.md`.
 - Cookies: don't copy a generic Accept or Decline banner. The first site's choice changed nothing. See `09-legal.md`.
 - Emails need a footer address and unsubscribe link. GHL adds the link; check the address.

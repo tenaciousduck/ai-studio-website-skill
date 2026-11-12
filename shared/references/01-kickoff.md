@@ -28,7 +28,7 @@ Use AI Studio for the scaffold, not the finish. Its value is the things that are
 - List sealed and generated files: anything marked "Do not edit" or "automatically generated". Add them to the project's `CLAUDE.md`.
 - Put `.claude/launch.json` in the folder the app opens, with `npm --prefix <repo>` if the repo sits below it. Name a server per purpose: dev, fixtures, production build, real database.
 - Create `docs/STATUS.md`, `docs/OPEN-ITEMS.md` and a project `CLAUDE.md`. Save key facts to memory.
-- Add the test workflow from `templates/github/ci.yml`, so a break gets caught on every pull request. It's unproven on AI Studio, so check it passes before relying on it.
+- Add the test workflow from `../../shared/templates/github/ci.yml`, so a break gets caught on every pull request. It's unproven on AI Studio, so check it passes before relying on it.
 - Format only files you create. `main` isn't Prettier-clean, so `prettier --write` on an existing doc rewrites the whole file.
 - Read what AI Studio generated and flag invented content, placeholder links and wrong dates or statuses. Tell the builder what you found.
 
@@ -132,4 +132,4 @@ Mark each of your own calls "(my call)", so the builder can challenge it.
 7. Commerce and forms, tested on the hosted site, with terms and privacy published before Payments goes live (`09-legal.md`).
 8. Launch checklist.
 
-Match reviews to the site's depth (`SKILL.md`). Log rulings and deferred findings in a ledger. Update `docs/STATUS.md` whenever a milestone lands, because a session can end without warning.
+Match reviews to the site's depth (`../build/SKILL.md`). Log rulings and deferred findings in a ledger. Update `docs/STATUS.md` whenever a milestone lands, because a session can end without warning.

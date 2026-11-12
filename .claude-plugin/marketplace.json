@@ -1,14 +1,14 @@
 {
   "name": "ai-studio-websites",
-  "description": "Build and audit reliable websites with HighLevel AI Studio and Claude Code",
+  "description": "Build, audit, re-check and hand over reliable HighLevel AI Studio websites with Claude Code, plus legal pages, Diverged fixes and settings",
   "owner": {
     "name": "Tyler Hoffarth"
   },
   "plugins": [
     {
       "name": "ai-studio-websites",
-      "description": "Build and audit reliable websites with HighLevel AI Studio and Claude Code, for any type of business: platform gaps, depth planning, admin decisions, checkout, forms, consent, legal pages, speed, SEO and launch checks.",
-      "version": "0.2.3",
+      "description": "Build, audit, re-check and hand over reliable websites made with HighLevel AI Studio and Claude Code, plus legal pages, Diverged fixes and settings, for any type of business: platform gaps, depth planning, admin decisions, checkout, forms, consent, speed, SEO and launch checks.",
+      "version": "0.3.0",
       "source": "./",
       "author": {
         "name": "Tyler Hoffarth"

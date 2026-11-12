@@ -40,32 +40,32 @@ Some checks only work on the real host, so plan one quiet publish before launch,
 - [ ] If there's an admin: a save appears on the public page
 
 **Quality**
-- [ ] `tools/page-audit.mjs` shows no sideways scroll and no failed requests at every width
+- [ ] `../../shared/tools/page-audit.mjs` shows no sideways scroll and no failed requests at every width
 - [ ] Performance budget met (`05-performance-seo.md`)
-- [ ] `tools/seo-check.mjs` clean, or each remaining item accepted in `docs/STATUS.md`
+- [ ] `../../shared/tools/seo-check.mjs` clean, or each remaining item accepted in `docs/STATUS.md`
 - [ ] Accessibility pass and whole-branch review, with fixes re-reviewed
 
 **Legal** (full list in `09-legal.md`)
 - [ ] Privacy page reviewed; sender line and footer address correct
 - [ ] Consent wording matches what's sent
 - [ ] If the site sells anything: terms published and linked, with the tick box working
-- [ ] `tools/cookie-check.mjs` run on the live site, and its result matches the privacy page
+- [ ] `../../shared/tools/cookie-check.mjs` run on the live site, and its result matches the privacy page
 - [ ] Repo private if a font license needs it
 
 ## After each publish
 
-Run these against the live address, and record results in `docs/STATUS.md`:
+Run these against the live address, and record results in `docs/STATUS.md`. Paths here start from the skill's folder (the base directory Claude Code gives the skill). Put that folder's full path in front, or run from there and write the SITE, scratchpad and repo paths in full.
 
 ```bash
-node <skill folder>/tools/seo-check.mjs https://SITE
+node ../../shared/tools/seo-check.mjs https://SITE
 ```
 
 ```bash
-node <skill folder>/tools/page-audit.mjs https://SITE <scratchpad>/live / /about
+node ../../shared/tools/page-audit.mjs https://SITE <scratchpad>/live / /about
 ```
 
 ```bash
-node <skill folder>/tools/cookie-check.mjs https://SITE <scratchpad>/cookies / /contact
+node ../../shared/tools/cookie-check.mjs https://SITE <scratchpad>/cookies / /contact
 ```
 
 1. Confirm it's the new version: look for something only that version contains.
@@ -79,6 +79,8 @@ node <skill folder>/tools/cookie-check.mjs https://SITE <scratchpad>/cookies / /
 9. A person checks a real phone.
 
 ## Client handover
+
+`/ai-studio-websites:handover` builds this pack.
 
 - If there's an admin, a short "how to edit your site" page: which tab changes what.
 - Which edits are live immediately, and which need a publish.

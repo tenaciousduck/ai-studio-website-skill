@@ -1,6 +1,6 @@
 # AI Studio website setup
 
-Your settings for the `building-ai-studio-websites` and `auditing-ai-studio-websites` skills. Save a filled-in copy to `~/.claude/ai-studio-setup.md`, or to `.claude/ai-studio-setup.md` in a project to override it there. Leave a line blank to use the default.
+Your settings for the `/ai-studio-websites` commands: `setup`, `build`, `audit`, `recheck`, `fix-diverged`, `legal` and `handover`. Save a filled-in copy to `~/.claude/ai-studio-setup.md`, or to `.claude/ai-studio-setup.md` in a project to override it there. Leave a line blank to use the default.
 
 ## About you
 
@@ -32,6 +32,7 @@ Publishing and switching Payments to live are always yours. Claude never does ei
 - Opener: (full or short; default: full)
 - Depth override: (Light, Standard or Full; default: chosen per project)
 - Design starting point: (default: none, ask each client)
+- Design strictness: (light, balanced or strict; default: ask each project)
 - A real phone to check on: (default: none, so Claude says phone checks weren't done)
 
 ## This machine

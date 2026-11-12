@@ -1,5 +1,7 @@
 # Legal pages, cookies and checkout wording
 
+The `legal` command (`/ai-studio-websites:legal`) runs this chapter.
+
 Not legal advice. This chapter is a process for finding gaps and writing plain, honest pages. It was worked out for one small seller in November 2026. Country notes are in `legal-canada.md` and `legal-us.md`; read the one that applies. For anywhere else, or if the client's sales are large, say the notes don't cover it. Whether a lawyer reads the pages is the client's decision. Ask, and record their answer in writing.
 
 ## Contents
@@ -47,7 +49,7 @@ A site that sells nothing needs no terms of sale. Services, bookings and members
 
 ## Terms page
 
-- Add `/terms` to the footer and sitemap, in the privacy page's style. Use a one-line summary, "Last updated", and question-style headings. `templates/src/lib/terms.ts` is a labelled sample for one fixed-price physical product. Every `REPLACE_` is the client's decision, and the rest is a draft to check.
+- Add `/terms` to the footer and sitemap, in the privacy page's style. Use a one-line summary, "Last updated", and question-style headings. `../../shared/templates/src/lib/terms.ts` is a labelled sample for one fixed-price physical product. Every `REPLACE_` is the client's decision, and the rest is a draft to check.
 - **Keep the wording in code, not `/admin`.** A stray save must never change what a buyer agreed to. One shared component feeds the page and the pop-up, so they can't differ.
 - Change `TERMS_VERSION` and `TERMS_UPDATED` together whenever the terms change.
 - Cover: seller and contact, what's covered, the order, payment, refunds, content, liability, legal rights, governing law and changes. For physical goods, add shipping, duties, and damage and loss.
@@ -79,7 +81,7 @@ Leave out a retention period you can't confirm. Stating an unknown as fact is wo
 
 ## Cookies
 
-Measured on the first site on 2026-11-02, with `tools/cookie-check.mjs` and a hand check of the checkout:
+Measured on the first site on 2026-11-02, with `../../shared/tools/cookie-check.mjs` and a hand check of the checkout:
 
 | Cookie | From | Who gets it | Lasts |
 |---|---|---|---|
@@ -89,11 +91,11 @@ Measured on the first site on 2026-11-02, with `tools/cookie-check.mjs` and a ha
 
 AI Studio's statistics show IP addresses. No off switch was found, so an Accept or Decline banner would promise something the site can't do. Ask AI Studio whether an off switch exists and how long it keeps visit statistics, because the answer may have changed.
 
-- **Default (judgment call):** a small notice with no choice, a Privacy link and an OK button, from `templates/src/components/cookie-notice.tsx`. It's reasonable only while the site has no advertising cookies or pixels.
+- **Default (judgment call):** a small notice with no choice, a Privacy link and an OK button, from `../../shared/templates/src/components/cookie-notice.tsx`. It's reasonable only while the site has no advertising cookies or pixels.
 - **Adding an ad pixel, session replay or outside embed** makes "no advertising cookies" false. Update the page and add a real opt-in, and don't load the pixel before a yes (best practice).
 - **EU, UK or similar visitors:** this default wasn't checked against their rules, which generally require consent for non-essential cookies. Get it checked before relying on it.
 - For analytics, start with AI Studio's statistics if they show what the client needs. An outside tool adds cookies and changes the privacy page.
-- Run `tools/cookie-check.mjs` on the live site. If a banner offers a choice, run it once per button with `--press`. Accept and Decline must end with different cookies, and nothing non-essential may load before a choice.
+- Run `../../shared/tools/cookie-check.mjs` on the live site. If a banner offers a choice, run it once per button with `--press`. Accept and Decline must end with different cookies, and nothing non-essential may load before a choice.
 
 ## Naming providers
 
@@ -108,7 +110,7 @@ It should carry the seller's name, address, phone and email; buyer and date; ite
 - [ ] Tests: required sections exist, no banned names, and the box blocks Continue
 - [ ] Pop-up opens and closes without ticking the box
 - [ ] `/terms` in the sitemap, with a test that keeps it there
-- [ ] `tools/cookie-check.mjs` matches the privacy page
+- [ ] `../../shared/tools/cookie-check.mjs` matches the privacy page
 - [ ] Checkout's tax setting matches the page
 - [ ] Card statement name matches the terms
 - [ ] Confirmation email and CRM business name updated

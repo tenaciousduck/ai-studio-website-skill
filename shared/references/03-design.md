@@ -2,6 +2,7 @@
 
 ## Contents
 - Taste: ask each client
+- Design strictness
 - Concept rounds
 - Mockups before building
 - Parity: why the site won't match
@@ -22,14 +23,32 @@ What held up on the first site, and is worth checking against each client:
 - Long pop-ups fail on phones. Swap the pop-up's contents with a clear back button; never stack a pop-up on a pop-up.
 - Give sections breathing room, especially at the top of focused pages.
 
-**Optional design skills.** These help, and none is required. Each has strong opinions of its own, so the client's stated taste overrides them.
+## Design strictness
 
-| Skill | Good for | Watch for |
-|---|---|---|
-| `frontend-design` | General design direction | |
-| `design-taste-frontend` | Research and page structure | Its square-corner, no-card and no-glow rules may not suit the client |
-| `avoid-ai-design` | Catching generic defaults and invented stats | Applies to generic content, not to a look the client chose |
-| `web-design-guidelines` | Interface and accessibility review | |
+Two optional design skills, `avoid-ai-design` and `design-taste-frontend`, push against looks they consider generic. Pushed hard, they make a site more distinctive, but they can fight a client who wants clear, familiar and friendly. Watch for these:
+
+- `design-taste-frontend` has a house style of its own: square corners, no cards, no glow. That may not suit the client.
+- `avoid-ai-design` is meant for generic defaults and invented stats, not for a look the client chose.
+
+So the owner picks how hard they push. Before the first design work in a project, explain this in two or three plain sentences, then give them the levels:
+
+| Level | What happens |
+|---|---|
+| Light | Advice only. `avoid-ai-design` runs in detect mode as a checklist and nothing is rewritten by either skill. Familiar patterns and the client's taste win. |
+| Balanced (the usual choice, judgment call) | `design-taste-frontend` for research and direction. `avoid-ai-design` in detect mode, then fix only the defaults nobody chose: untouched starter styles, invented stats, filler. Anything the client chose (rounded corners, cards, a colour) is kept and marked as chosen. |
+| Strict | Both at full strength: `avoid-ai-design` in rewrite mode and `design-taste-frontend`'s house style, still under the client's brief. |
+
+Where the answer lives. Clients differ, so the level is a choice per project, never one global setting.
+
+The level is recorded in the project's `docs/STATUS.md`, under decisions, as one line in the same form as the settings file: `Design strictness: light`, `Design strictness: balanced` or `Design strictness: strict`.
+
+1. **The project's `docs/STATUS.md` is checked first.** If it has that line, use the level and don't ask again.
+2. **Otherwise the settings file's `Design strictness` line** (the builder's default, set with `/ai-studio-websites:setup`). Say which level will be used and that they can change it. Record it in `docs/STATUS.md`.
+3. **Otherwise ask once,** with the levels above, and record the answer in `docs/STATUS.md`. This works with no settings file, and it never quietly changes another client's project.
+
+An audit's design repair uses the same rule. `/ai-studio-websites:setup` only sets the default in step 2; it never sets a project's level.
+
+The client's stated taste outranks both skills at every level. If neither skill is installed, say so once and continue; the rest of this chapter still applies. `frontend-design` (general direction) and `web-design-guidelines` (interface and accessibility review) are also optional and have no levels.
 
 ## Concept rounds
 
@@ -43,7 +62,7 @@ Fonts: choose licensed fonts that can be self-hosted from the start. See `05-per
 
 ## Mockups before building
 
-Mock up pages before building them, at the depth chosen in `SKILL.md`, and get approval. Work in plain HTML with real assets, served from a small local server.
+Mock up pages before building them, at the depth chosen in `../build/SKILL.md`, and get approval. Work in plain HTML with real assets, served from a small local server.
 
 - Keep mockups in the repo at `design/concepts/`, add `design/**` to ESLint ignores, and never serve them from the site.
 - Mark annotations clearly, such as template notes and placeholder boxes, so nobody mistakes them for content.
@@ -93,4 +112,4 @@ Images: built-in site images live in the repo so they can be optimized. Editor u
 
 ## Accessibility floor
 
-Contrast meets WCAG AA. Calls to action are real buttons at least 44px tall on phones. Skip link first in tab order. Focus returns to the opener when a pop-up closes. Form errors move focus and use `aria-describedby`. Informative images have real alt text. Decorative ones follow the owner's alt policy: `alt=""` by default, or a short description built from page data if the owner chose that (see `05-performance-seo.md`). No sideways scroll at 360px. To check whether a button label wraps, count lines of text: a fixed-height button measures the same on one line or two. Run an accessibility pass before the whole-branch review; the first found one critical and five important issues the task reviews missed.
+Contrast meets WCAG AA. Calls to action are real buttons at least 44px tall on phones. Skip link first in tab order. Focus returns to the opener when a pop-up closes. Form errors move focus and use `aria-describedby`. Informative images have real alt text. Decorative ones follow the owner's alt policy: `alt=""` by default, or a short description built from page data if the owner chose that (see `05-performance-seo.md`). No sideways scroll at 360px. To check whether a button label wraps, count lines of text: a fixed-height button measures the same on one line or two. If `web-design-guidelines` is installed, use it for the accessibility pass and treat what it reports as claims to check against the page. Run an accessibility pass before the whole-branch review; the first found one critical and five important issues the task reviews missed.
